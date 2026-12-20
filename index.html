@@ -30,7 +30,6 @@
       overflow: hidden;
     }
 
-    /* Header */
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
@@ -40,13 +39,7 @@
       align-items: center;
       flex-shrink: 0;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand-badge {
       background: rgba(245, 158, 11, 0.15);
       color: var(--accent);
@@ -56,12 +49,7 @@
       padding: 2px 7px;
       border-radius: 4px;
     }
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      font-size: 0.85rem;
-    }
+    .header-actions { display: flex; gap: 10px; align-items: center; font-size: 0.85rem; }
     .btn {
       background: #1e293b;
       color: var(--text);
@@ -73,23 +61,11 @@
       transition: 0.15s;
     }
     .btn:hover { background: #334155; }
-    .btn-amber {
-      background: var(--accent);
-      color: #0b0f17;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
+    .btn-amber { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
     .btn-amber:hover { background: #fbbf24; }
 
-    /* Main Layout */
-    .layout {
-      display: grid;
-      grid-template-columns: 330px 1fr;
-      flex: 1;
-      overflow: hidden;
-    }
+    .layout { display: grid; grid-template-columns: 340px 1fr; flex: 1; overflow: hidden; }
 
-    /* Sidebar */
     aside {
       background: var(--panel);
       border-right: 1px solid var(--border);
@@ -119,36 +95,26 @@
     .scenario-card:hover { border-color: #475569; }
     .scenario-card.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.06); }
     .scenario-card.solved { border-left: 3px solid var(--green); }
-    .sc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .sc-name { font-size: 0.88rem; font-weight: 600; }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .sc-name { font-size: 0.86rem; font-weight: 600; }
     .sc-tag {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-family: var(--font-mono);
       padding: 2px 6px;
       border-radius: 4px;
       background: #1e293b;
       color: var(--muted);
+      white-space: nowrap;
     }
     .sc-tag.done { background: rgba(16, 185, 129, 0.15); color: var(--green); }
-    .sc-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .sc-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
 
-    /* Telemetry Box */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .metric {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric { background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
     .metric-label { font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; }
-    .metric-val { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; }
+    .metric-val { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; }
     .val-bad { color: var(--red); }
     .val-good { color: var(--green); }
-    .val-warn { color: var(--accent); }
 
     .briefing-box {
       background: #0d1321;
@@ -170,13 +136,7 @@
       display: none;
     }
 
-    /* Terminal Panel */
-    main {
-      display: flex;
-      flex-direction: column;
-      background: #070a10;
-      overflow: hidden;
-    }
+    main { display: flex; flex-direction: column; background: #070a10; overflow: hidden; }
     .terminal-bar {
       background: #0f172a;
       border-bottom: 1px solid var(--border);
@@ -245,7 +205,7 @@
     <span class="brand-badge">AWS CLI + RDS SIM</span>
   </div>
   <div class="header-actions">
-    <span id="score-badge" style="color: var(--muted); font-family: var(--font-mono);">Solved: 0/4</span>
+    <span id="score-badge" style="color: var(--muted); font-family: var(--font-mono);">Solved: 0/7</span>
     <button class="btn" onclick="showHint()">Hint</button>
     <button class="btn" onclick="clearTerminal()">Clear</button>
     <button class="btn btn-amber" onclick="resetCurrent()">Reset Scenario</button>
@@ -279,7 +239,7 @@
         <span class="dot d-red"></span>
         <span class="dot d-yellow"></span>
         <span class="dot d-green"></span>
-        <span style="margin-left: 8px;" id="term-title">aws-cloudshell (ap-south-1)</span>
+        <span style="margin-left: 8px;">aws-cloudshell (ap-south-1)</span>
       </div>
       <span>Type <b>help</b> for commands | ↑/↓ history</span>
     </div>
@@ -352,13 +312,13 @@ const SCENARIOS = [
   },
   {
     id: 'storage-full',
-    name: '2. RDS Storage Full (storage-full)',
+    name: '2. RDS Storage Full',
     tag: 'Storage',
     short: 'prod-billing-db paused writes because allocated storage hit 100%.',
     briefing: '<strong>P1 Incident:</strong> <code>prod-billing-db</code> is stuck in <code>storage-full</code> state (100 GB allocated, 0 GB free). Scale allocated storage to at least <strong>200 GB</strong> with <code>--apply-immediately</code> so billing writes resume.',
     hints: [
       'Inspect the DB instance status: <code>aws rds describe-db-instances</code>',
-      'Check if storage autoscaling or max storage is set, then run <code>aws rds modify-db-instance</code>.',
+      'Use <code>aws rds modify-db-instance</code> to expand allocated storage.',
       'Exact command: <code>aws rds modify-db-instance --db-instance-identifier prod-billing-db --allocated-storage 200 --apply-immediately</code>'
     ],
     metrics: [
@@ -394,7 +354,7 @@ const SCENARIOS = [
   },
   {
     id: 'replica-lag',
-    name: '3. Aurora Read Replica Lag Spike',
+    name: '3. Aurora Read Replica Lag',
     tag: 'Aurora',
     short: 'Reporting dashboard shows 45-minute stale data due to replica lag.',
     briefing: '<strong>P2 Incident:</strong> Aurora cluster <code>aurora-analytics</code> has replica lag exceeding <strong>2,700,000 ms</strong> on reader <code>analytics-reader-1</code> (db.r6g.large). Writer is healthy on <code>db.r6g.2xlarge</code>. Scale the reader up to <code>db.r6g.2xlarge</code> to catch up.',
@@ -480,6 +440,135 @@ const SCENARIOS = [
       cmd.includes('user-sessions') &&
       cmd.includes('PAY_PER_REQUEST'),
     solveMsg: '✅ Billing mode switched to PAY_PER_REQUEST! DynamoDB auto-scaled seamlessly and throttling dropped to 0.'
+  },
+  {
+    id: 'iam-auth',
+    name: '5. IAM DB Auth Disabled',
+    tag: 'IAM / Auth',
+    short: 'Microservices using IAM auth tokens fail to log in to prod-auth-db.',
+    briefing: '<strong>P1 Incident:</strong> After a database rebuild, services connecting to <code>prod-auth-db</code> with short-lived IAM tokens get <code>PAM authentication failed</code>. Enable IAM database authentication on <code>prod-auth-db</code> with <code>--apply-immediately</code>.',
+    hints: [
+      'Inspect the DB instance: <code>aws rds describe-db-instances</code>',
+      'Look at the <code>IAMDatabaseAuthenticationEnabled</code> flag.',
+      'Exact command: <code>aws rds modify-db-instance --db-instance-identifier prod-auth-db --enable-iam-database-authentication --apply-immediately</code>'
+    ],
+    metrics: [
+      { label: 'Auth Failures', val: '100%', bad: true },
+      { label: 'IAM DB Auth', val: 'DISABLED', bad: true },
+      { label: 'Active Sessions', val: '2 (admin)', bad: true },
+      { label: 'DB Status', val: 'available', bad: false }
+    ],
+    solvedMetrics: [
+      { label: 'Auth Failures', val: '0%', bad: false },
+      { label: 'IAM DB Auth', val: 'ENABLED', bad: false },
+      { label: 'Active Sessions', val: '64', bad: false },
+      { label: 'DB Status', val: 'available', bad: false }
+    ],
+    commands: {
+      'aws rds describe-db-instances': (solved) => JSON.stringify({
+        DBInstances: [{
+          DBInstanceIdentifier: "prod-auth-db",
+          Engine: "postgres",
+          DBInstanceStatus: "available",
+          IAMDatabaseAuthenticationEnabled: solved
+        }]
+      }, null, 2)
+    },
+    solveCheck: (cmd) =>
+      cmd.includes('modify-db-instance') &&
+      cmd.includes('prod-auth-db') &&
+      cmd.includes('--enable-iam-database-authentication') &&
+      cmd.includes('--apply-immediately'),
+    solveMsg: '✅ IAM database authentication enabled on prod-auth-db! Microservices are authenticating with IAM tokens again.'
+  },
+  {
+    id: 'max-conns',
+    name: '6. Parameter Group max_connections',
+    tag: 'Params',
+    short: 'New workers fail with "FATAL: remaining connection slots are reserved".',
+    briefing: '<strong>P2 Incident:</strong> A custom parameter group <code>prod-pg16-params</code> caps <code>max_connections</code> at <code>100</code>. Traffic grew and app pods are hitting connection limits. Update <code>max_connections</code> to at least <strong>500</strong> (with <code>ApplyMethod=pending-reboot</code>).',
+    hints: [
+      'Inspect the parameter group: <code>aws rds describe-db-parameters --db-parameter-group-name prod-pg16-params</code>',
+      'Modify the parameter with <code>aws rds modify-db-parameter-group</code>.',
+      'Exact command: <code>aws rds modify-db-parameter-group --db-parameter-group-name prod-pg16-params --parameters "ParameterName=max_connections,ParameterValue=500,ApplyMethod=pending-reboot"</code>'
+    ],
+    metrics: [
+      { label: 'max_connections', val: '100', bad: true },
+      { label: 'Used Connections', val: '99 / 100', bad: true },
+      { label: 'Rejected Conns', val: '310 / min', bad: true },
+      { label: 'Param Group', val: 'prod-pg16-params', bad: false }
+    ],
+    solvedMetrics: [
+      { label: 'max_connections', val: '500 (pending)', bad: false },
+      { label: 'Used Connections', val: '99 / 500', bad: false },
+      { label: 'Rejected Conns', val: '0 / min', bad: false },
+      { label: 'Param Group', val: 'prod-pg16-params', bad: false }
+    ],
+    commands: {
+      'aws rds describe-db-parameters --db-parameter-group-name prod-pg16-params': (solved) => JSON.stringify({
+        Parameters: [{
+          ParameterName: "max_connections",
+          ParameterValue: solved ? "500" : "100",
+          ApplyType: "static",
+          ApplyMethod: "pending-reboot",
+          IsModifiable: true
+        }]
+      }, null, 2)
+    },
+    solveCheck: (cmd) => {
+      if (!cmd.includes('modify-db-parameter-group') || !cmd.includes('prod-pg16-params')) return false;
+      if (!cmd.includes('max_connections') || !cmd.includes('pending-reboot')) return false;
+      const match = cmd.match(/ParameterValue=(\d+)/);
+      return match && parseInt(match[1], 10) >= 500;
+    },
+    solveMsg: '✅ Parameter group prod-pg16-params updated! max_connections is staged at >=500 (pending reboot during maintenance window).'
+  },
+  {
+    id: 'snapshot-restore',
+    name: '7. Automated Snapshot Restore',
+    tag: 'DR / Backup',
+    short: 'A developer accidentally dropped the invoices table in production.',
+    briefing: '<strong>P1 Disaster Recovery:</strong> A bad migration dropped the <code>invoices</code> table on <code>prod-finance-db</code>. List the available snapshots and restore the latest automated snapshot into a new DB instance named <strong>prod-finance-restored</strong>.',
+    hints: [
+      'List snapshots first: <code>aws rds describe-db-snapshots</code>',
+      'Look for the latest snapshot identifier: <code>rds:prod-finance-db-2026-12-20-02-00</code>',
+      'Exact command: <code>aws rds restore-db-instance-from-db-snapshot --db-instance-identifier prod-finance-restored --db-snapshot-identifier rds:prod-finance-db-2026-12-20-02-00</code>'
+    ],
+    metrics: [
+      { label: 'invoices Table', val: 'DROPPED', bad: true },
+      { label: 'Latest Snapshot', val: '02:00 UTC', bad: false },
+      { label: 'Restore Target', val: 'MISSING', bad: true },
+      { label: 'RPO Window', val: '< 24 hrs', bad: false }
+    ],
+    solvedMetrics: [
+      { label: 'invoices Table', val: 'RESTORED', bad: false },
+      { label: 'Latest Snapshot', val: '02:00 UTC', bad: false },
+      { label: 'Restore Target', val: 'creating...', bad: false },
+      { label: 'RPO Window', val: 'MET', bad: false }
+    ],
+    commands: {
+      'aws rds describe-db-snapshots': () => JSON.stringify({
+        DBSnapshots: [
+          {
+            DBSnapshotIdentifier: "rds:prod-finance-db-2026-12-19-02-00",
+            DBInstanceIdentifier: "prod-finance-db",
+            SnapshotCreateTime: "2026-12-19T02:00:00Z",
+            Status: "available"
+          },
+          {
+            DBSnapshotIdentifier: "rds:prod-finance-db-2026-12-20-02-00",
+            DBInstanceIdentifier: "prod-finance-db",
+            SnapshotCreateTime: "2026-12-20T02:00:00Z",
+            Status: "available"
+          }
+        ]
+      }, null, 2)
+    },
+    solveCheck: (cmd) =>
+      cmd.includes('restore-db-instance-from-db-snapshot') &&
+      cmd.includes('prod-finance-restored') &&
+      cmd.includes('rds:prod-finance-db-2026-12-20-02-00'),
+    solveMsg: '✅ Snapshot restore initiated! prod-finance-restored is provisioning from rds:prod-finance-db-2026-12-20-02-00.'
   }
 ];
 
@@ -544,14 +633,8 @@ function showHint() {
   hintIdx = (hintIdx + 1) % sc.hints.length;
 }
 
-function clearTerminal() {
-  outputEl.innerHTML = '';
-}
-
-function resetCurrent() {
-  delet solved[SCENARIOS[currentIdx].id];
-  selectScenario(currentIdx);
-}
+function clearTerminal() { outputEl.innerHTML = ''; }
+function resetCurrent() { delete solved[SCENARIOS[currentIdx].id]; selectScenario(currentIdx); }
 
 function handleCommand(raw) {
   const cmd = raw.trim().replace(/\s+/g, ' ');
@@ -561,10 +644,7 @@ function handleCommand(raw) {
   histPos = -1;
   log(`$ ${cmd}`, 'cmd-echo');
 
-  if (cmd === 'clear') {
-    clearTerminal();
-    return;
-  }
+  if (cmd === 'clear') { clearTerminal(); return; }
 
   const sc = SCENARIOS[currentIdx];
 
@@ -573,14 +653,11 @@ function handleCommand(raw) {
     Object.keys(sc.commands).forEach(k => log(`  - ${k}`));
     log('  - clear');
     log('  - hint');
-    log('  (Use AWS CLI write commands like modify-db-instance, authorize-security-group-ingress, or update-table to fix the issue.)', 'sys-muted');
+    log('  (Use AWS CLI write commands like modify-db-instance, authorize-security-group-ingress, modify-db-parameter-group, restore-db-instance-from-db-snapshot, or update-table to fix the issue.)', 'sys-muted');
     return;
   }
 
-  if (cmd === 'hint') {
-    showHint();
-    return;
-  }
+  if (cmd === 'hint') { showHint(); return; }
 
   if (sc.commands[cmd]) {
     log(sc.commands[cmd](!!solved[sc.id]));
@@ -602,18 +679,10 @@ inputEl.addEventListener('keydown', (e) => {
     handleCommand(inputEl.value);
     inputEl.value = '';
   } else if (e.key === 'ArrowUp') {
-    if (histPos < history.length - 1) {
-      histPos++;
-      inputEl.value = history[histPos];
-    }
+    if (histPos < history.length - 1) { histPos++; inputEl.value = history[histPos]; }
   } else if (e.key === 'ArrowDown') {
-    if (histPos > 0) {
-      histPos--;
-      inputEl.value = history[histPos];
-    } else {
-      histPos = -1;
-      inputEl.value = '';
-    }
+    if (histPos > 0) { histPos--; inputEl.value = history[histPos]; }
+    else { histPos = -1; inputEl.value = ''; }
   }
 });
 
